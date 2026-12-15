@@ -1,0 +1,18 @@
+{
+  "faucetUrl": "https://faucet.testnet.chain.robinhood.com",
+  "rpcUrl": "https://rpc.testnet.chain.robinhood.com",
+  "address": "0x5Edcbfb86c8b8f5D8e3FA8e72CeCDc1E96Be8950",
+  "tokens": {
+    "TSLA": "0xC9f9c86933092BbbfFF3CCb4b105A4A94bf3Bd4E",
+    "AMZN": "0x5884aD2f920c162CFBbACc88C9C51AA75eC09E02",
+    "PLTR": "0x1FBE1a0e43594b3455993B5dE5Fd0A7A266298d0",
+    "NFLX": "0x3b8262A63d25f0477c4DDE23F83cfe22Cb768C93",
+    "AMD": "0x71178BAc73cBeb415514eB542a8995b82669778d"
+  },
+  "watchToken": "TSLA",
+  "googleEmail": "dotbexxa@gmail.com",
+  "lanes": [
+    { "type": "cdp", "name": "vm-chrome", "port": 9333, "clicks": 2 },
+    { "type": "device", "name": "phone" }
+  ]
+}

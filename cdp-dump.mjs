@@ -1,0 +1,12 @@
+const PORT = process.env.CDP_PORT || 9333;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const targets = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+const page = targets.find((t) => t.type === "page" && t.url.includes("faucet.testnet"));
+const ws = new WebSocket(page.webSocketDebuggerUrl);
+const pending = new Map(); let id = 0;
+await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+ws.onmessage = (ev) => { const m = JSON.parse(ev.data); if (m.id && pending.has(m.id)) { const { res, rej } = pending.get(m.id); pending.delete(m.id); m.error ? rej(new Error(JSON.stringify(m.error))) : res(m.result); } };
+const send = (method, params = {}) => new Promise((res, rej) => { const mid = ++id; pending.set(mid, { res, rej }); ws.send(JSON.stringify({ id: mid, method, params })); });
+const ev = async (expr) => (await send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true })).result.value;
+console.log(await ev(`JSON.stringify({url:location.href,iframes:Array.from(document.querySelectorAll('iframe')).map(f=>f.src.slice(0,90)),dialogs:Array.from(document.querySelectorAll('[role=dialog],dialog')).map(d=>(d.innerText||'').slice(0,300)),links:Array.from(document.querySelectorAll('a')).map(a=>(a.innerText||'').trim().slice(0,30)).filter(Boolean).slice(0,15),allButtons:Array.from(document.querySelectorAll('button')).map(b=>(b.innerText||'').trim().slice(0,50)).filter(Boolean),bodyTail:(document.body.innerText||'').slice(-600)})`));
+ws.close();

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2b1d"/><stop offset="1" stop-color="#14532d"/></linearGradient></defs>
+  <rect width="1200" height="360" fill="url(#g)"/>
+  <text x="70" y="150" font-family="monospace" font-size="54" fill="#dcfce7" font-weight="bold">faucet-claim-runner</text>
+  <text x="70" y="200" font-family="monospace" font-size="24" fill="#86efac">lane ladder for bot-checked faucets — real browsers first,</text>
+  <text x="70" y="235" font-family="monospace" font-size="24" fill="#86efac">honest classification, device-tap handoff, on-chain proof</text>
+  <text x="70" y="300" font-family="monospace" font-size="20" fill="#bbf7d0">VM-CDP → BOX-CDP → DEVICE TAP → VERIFY ✓</text>
+</svg>

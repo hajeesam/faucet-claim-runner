@@ -1,0 +1,10 @@
+{
+  "name": "faucet-claim-runner",
+  "version": "1.0.0",
+  "description": "Lane-ladder faucet claim runner: real-profile CDP lanes first, honest bot-check classification, device-tap handoff, on-chain verification. No CAPTCHA solvers, no bypasses.",
+  "type": "module",
+  "bin": { "faucet-claim-runner": "src/cli.mjs" },
+  "scripts": { "test": "node test/runner.test.mjs" },
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
